@@ -343,6 +343,8 @@ function saveSettings() {
 
 function commit(candidate) {
   if (!persist(candidate)) { $("formError").textContent = t("error.save"); return; }
+  // 只记录"保存了"，不发送任何设置值 / Count the save only; no setting values are sent.
+  if (typeof gtag === "function") gtag("event", "settings_saved", { first_setup: !settings.Configured });
   settings = candidate; demo = false; loadNotice = ""; selectedGoal = -1;
   closeSettings();
 }
